@@ -2400,7 +2400,7 @@ else:
     <field name="code"><![CDATA[if record.create_uid:
   tag_rule= env['account.analytic.distribution.model'].search([('partner_id.user_id', '=', record.create_uid.id)],limit=1)
   if tag_rule:
-    record['account_mandatory'] = tag_rule.x_studio_user_mandatory
+    record['account_mandatory'] = tag_rule.user_mandatory
   else:
     record['account_mandatory'] = False
  

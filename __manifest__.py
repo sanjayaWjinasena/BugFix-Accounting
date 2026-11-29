@@ -2,7 +2,7 @@
     # upgrade-testing branch: data files below are commented out - this branch installs
     # functions only, no data is seeded.
     "name": "Jinasena : Module : Accounting",
-    "version": "17.0.0.0.158",
+    "version": "17.0.0.0.159",
     "summary": "Studio-to-Python port for BugFix-Accounting",
     "author": "Jinasena Agricultural Machinery (Pvt) Ltd.",
     "category": "Accounting",
@@ -274,6 +274,7 @@
         "report/account_payment_reports.xml",
         "report/bugfix_accounting_report_templates.xml",
         "views/views_final.xml",
+        "views/account_analytic_distribution_model_views.xml",
         "views/account_analytic_line_views.xml",
         "views/account_move_line_views.xml",
         "views/account_move_views.xml",

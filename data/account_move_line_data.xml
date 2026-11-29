@@ -46,11 +46,11 @@ if record.account_internal_group == 'income' and not record.sales_report_type:
   #record['account_mandatory'] = True
   tag_rule= env['account.analytic.distribution.model'].search([('product_id', '=', record.product_id.id)],limit=1)
   if tag_rule:
-    record['account_mandatory'] = tag_rule.x_studio_product_mandatory
+    record['account_mandatory'] = tag_rule.product_mandatory
   else:
     tag_rule2= env['account.analytic.distribution.model'].search([('partner_id.user_id', '=', uid)],limit=1)
     if tag_rule2:
-      record['account_mandatory'] = tag_rule2.x_studio_user_mandatory
+      record['account_mandatory'] = tag_rule2.user_mandatory
     else:
       record['account_mandatory'] = False]]></field>
   </record>
@@ -62,13 +62,15 @@ if record.account_internal_group == 'income' and not record.sales_report_type:
     <field name="binding_view_types">list,form</field>
     <field name="code"><![CDATA[if record.account_id:
   #record['account_mandatory'] = True
-  tag_rule= env['account.analytic.distribution.model'].search([('account_id', '=', record.account_id.id)],limit=1)
+  code = record.account_id.code or ''
+  tag_rule = env['account.analytic.distribution.model'].search([('account_prefix', '!=', False)]).filtered(
+    lambda r: any(code.startswith(p.strip()) for p in r.account_prefix.split(',') if p.strip()))[:1]
   if tag_rule:
     record['account_mandatory'] = tag_rule.account_mandatory
   else:
     tag_rule2= env['account.analytic.distribution.model'].search([('partner_id.user_id', '=', uid)],limit=1)
     if tag_rule2:
-      record['account_mandatory'] = tag_rule2.x_studio_user_mandatory
+      record['account_mandatory'] = tag_rule2.user_mandatory
     else:
       record['account_mandatory'] = False]]></field>
   </record>

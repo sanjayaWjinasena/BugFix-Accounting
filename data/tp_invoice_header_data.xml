@@ -65,7 +65,7 @@ if record.id:
 
     tax_account = env['imports_ledger_setup'].search([('accounting_company_id', '=', company.id)], limit=1)
     if tax_account:
-        if tax_account.x_studio_tp_invoicing_tax_acc.id == 0:
+        if tax_account.tp_invoicing_tax_acc.id == 0:
             raise UserError('TP Invoicing Tax Account must be Specified in Imports Ledger Setup')
         if tax_account.import_tp_vendor_account.id == 0:
             raise UserError('Import TP Vendor Account must be Specified in Imports Ledger Setup')
@@ -150,7 +150,7 @@ if record.id:
     }])
 
     tp_lines.append([0, 0, {
-        'account_id': tax_account.x_studio_tp_invoicing_tax_acc.id,
+        'account_id': tax_account.tp_invoicing_tax_acc.id,
         'name': 'Total Tax',
         'quantity': 1.00,
         'currency_id': record.accounting_currency_id.id,
@@ -250,7 +250,7 @@ if record.name == 'New':
   
   tax_account = env['imports_ledger_setup'].search([('accounting_company_id', '=', company.id)], limit=1)
   if tax_account:
-    if tax_account.x_studio_tp_invoicing_tax_acc.id == 0:
+    if tax_account.tp_invoicing_tax_acc.id == 0:
       raise UserError('TP Invoicing Tax Account must be Specified in Imports Ledger Setup')
       
     if tax_account.import_tp_vendor_account.id == 0:
@@ -330,7 +330,7 @@ if record.name == 'New':
     #'price_unit':record.total_original_invoice_amount * currency_rate.rate}])
     
   tp_lines.append([0,0,{
-    'account_id':tax_account.x_studio_tp_invoicing_tax_acc.id,
+    'account_id':tax_account.tp_invoicing_tax_acc.id,
     'name':'Total Tax',
     'quantity':1.00,
     'currency_id':record.accounting_currency_id.id,
