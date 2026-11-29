@@ -6,35 +6,54 @@ production or on staging, nothing outside their own files used them, and no x_st
 names may remain, so their code, views, actions and access rows are gone from the
 module.
 
-Odoo removes a model whose code is gone only through its non-noupdate xmlids, and
-model_x_test_rm_gross_margin was pinned in a noupdate file, so the records are removed
-here: menus and window actions opening the models, their views, then the ir.model
-records (which drops the tables, fields, access rows, rules and server actions).
-Idempotent.
+Odoo removes them itself at the end of the upgrade (ir.model.data._process_end deletes
+every record of the module whose xml id is no longer loaded, with the uninstall flag
+that allows dropping models and their fields). That only skips noupdate xml ids: on
+production and staging all of them are noupdate = false, so this script changes
+nothing there; on a database where one is still noupdate it is switched off here so
+the same cleanup removes it.
+
+A plain ir.model unlink() is not possible here: Odoo refuses to delete non-manual
+fields outside a module uninstall ("This column contains module data and cannot be
+removed!").
 """
 import logging
 
-from odoo import SUPERUSER_ID, api
-
 _logger = logging.getLogger(__name__)
 
-MODELS = ("x_rm_date_test", "x_test_rm_gross_margin")
+MODELS = ["x_rm_date_test", "x_test_rm_gross_margin"]
 
 
 def migrate(cr, version):
     if not version:
         return
-    env = api.Environment(cr, SUPERUSER_ID, {"active_test": False})
-    models = env["ir.model"].search([("model", "in", MODELS)])
-    if not models:
-        return
-    actions = env["ir.actions.act_window"].search([("res_model", "in", MODELS)])
-    if actions:
-        env["ir.ui.menu"].search(
-            [("action", "in", [f"ir.actions.act_window,{a}" for a in actions.ids])]
-        ).unlink()
-        actions.unlink()
-    env["ir.ui.view"].search([("model", "in", MODELS)]).unlink()
-    names = models.mapped("model")
-    models.unlink()
-    _logger.info("BugFix-Accounting: removed Studio test models %s", ", ".join(names))
+    cr.execute(
+        """
+        UPDATE ir_model_data d SET noupdate = false
+         WHERE d.module = 'BugFix-Accounting' AND d.noupdate AND (
+               (d.model = 'ir.model' AND d.res_id IN
+                    (SELECT id FROM ir_model WHERE model = ANY(%(m)s)))
+            OR (d.model = 'ir.model.fields' AND d.res_id IN
+                    (SELECT id FROM ir_model_fields WHERE model = ANY(%(m)s)))
+            OR (d.model = 'ir.model.access' AND d.res_id IN
+                    (SELECT a.id FROM ir_model_access a
+                       JOIN ir_model m ON m.id = a.model_id
+                      WHERE m.model = ANY(%(m)s)))
+            OR (d.model = 'ir.ui.view' AND d.res_id IN
+                    (SELECT id FROM ir_ui_view WHERE model = ANY(%(m)s)))
+            OR (d.model = 'ir.actions.act_window' AND d.res_id IN
+                    (SELECT id FROM ir_act_window WHERE res_model = ANY(%(m)s)))
+            OR (d.model = 'ir.ui.menu' AND d.res_id IN
+                    (SELECT u.id FROM ir_ui_menu u
+                       JOIN ir_act_window w
+                         ON u.action = 'ir.actions.act_window,' || w.id
+                      WHERE w.res_model = ANY(%(m)s)))
+         )
+        """,
+        {"m": MODELS},
+    )
+    _logger.info(
+        "BugFix-Accounting: %s noupdate xml id(s) of the Studio test models released "
+        "for the end-of-upgrade cleanup",
+        cr.rowcount,
+    )
