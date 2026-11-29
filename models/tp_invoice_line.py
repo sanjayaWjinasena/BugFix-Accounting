@@ -47,8 +47,8 @@ class XTpInvoiceLine(models.Model):
     tax_amount = fields.Float()
     taxes = fields.Many2many(
         "account.tax",
-        relation="account_tax_x_tp_invoice_line_rel",
-        column1="x_tp_invoice_line_id",
+        relation="tp_invoice_line_taxes_rel",
+        column1="tp_invoice_line_id",
         column2="account_tax_id",
     )
     tp_invoice_header_id = fields.Many2one(

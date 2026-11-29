@@ -30,11 +30,13 @@ class XMiscChargeCodes(models.Model):
     )
     accounting_company_id = fields.Many2one("res.company", string="Company")
     credit_acc_type = fields.Selection(
-        [("Item", "Item"), ("G/L Account", "G/L Account")], string="Credit Acc. Type"
+        [("Item", "Item"), ("G/L Account", "G/L Account")], string="Credit Acc. Type",
+        default="G/L Account",
     )
     credit_account = fields.Many2one("account.account")
     debit_acc_type = fields.Selection(
-        [("Item", "Item"), ("G/L Account", "G/L Account")], string="Cost Load Type"
+        [("Item", "Item"), ("G/L Account", "G/L Account")], string="Cost Load Type",
+        default="Item",
     )
     debit_account = fields.Many2one("account.account")
     description = fields.Char()

@@ -48,4 +48,42 @@
         </field>
     <field name="usage">menu</field>
   </record>
+
+  <!-- Ported from Clear-DB Studio view "Odoo Studio: account.journal.form customization" (studio gap, 2026-11-25) -->
+  <record id="view_account_journal_form_payment_method_ids" model="ir.ui.view">
+    <field name="name">account.journal.view_account_journal_form_payment_method_ids</field>
+    <field name="model">account.journal</field>
+    <field name="inherit_id" ref="account.view_account_journal_form"/>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+<data>
+  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='page_incoming_payments']/field[@name='inbound_payment_method_line_ids']/tree[1]/field[@name='sequence']" position="after">
+    <field name="id" optional="show"/>
+  </xpath>
+  <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='page_outgoing_payments']/field[@name='outbound_payment_method_line_ids']/tree[1]/field[@name='sequence']" position="after">
+    <field name="id" optional="show"/>
+  </xpath>
+</data>
+    </field>
+  </record>
+
+
+  <!-- Ported from Clear-DB Studio: view order of the Accounting Dashboard action -->
+  <record id="action_journal_dashboard_view_kanban" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="account.open_account_journal_dashboard_kanban"/>
+    <field name="view_mode">kanban</field>
+    <field name="sequence">0</field>
+    <field name="view_id" ref="account.account_journal_dashboard_kanban_view"/>
+  </record>
+  <record id="action_journal_dashboard_view_form" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="account.open_account_journal_dashboard_kanban"/>
+    <field name="view_mode">form</field>
+    <field name="sequence">1</field>
+  </record>
+  <record id="action_journal_dashboard_view_pivot" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="account.open_account_journal_dashboard_kanban"/>
+    <field name="view_mode">pivot</field>
+    <field name="sequence">2</field>
+  </record>
+
 </odoo>

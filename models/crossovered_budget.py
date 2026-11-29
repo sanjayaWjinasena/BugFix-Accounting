@@ -38,7 +38,7 @@ from odoo import api, fields, models
 class CrossoveredBudget(models.Model):
     _inherit = "crossovered.budget"
 
-    currency_id = fields.Many2one("res.currency")
+    currency_id = fields.Many2one("res.currency", default=lambda self: self.env.company.currency_id)
 
     # ---- Standard scalars (stored, no compute) ----
     analytic_account = fields.Many2one(

@@ -248,9 +248,9 @@ class AccountMoveLine(models.Model):
     )
     tags = fields.Many2many(
         "misc_charge_codes",
-        "account_move_line_x_studio_tags_rel",
+        "account_move_line_tags_rel",
         "account_id",
-        "x_misc_charge_codes_id",
+        "misc_charge_codes_id",
     )
     tax = fields.Monetary(
         string="Tax",
