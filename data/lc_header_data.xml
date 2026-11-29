@@ -14,10 +14,10 @@
     
     if (record.lc_amount_lcy + sum_lc) > record.issuing_bank.lc_limit:
       raise UserError('Current LC Amount must be within the Available LC Balance.' + '\n' +
-                    'Current LC Amount (LCY): ' + str(record.lc_amount_lcy) + '\n' + '\n' +
-                    'Bank LC Limit (LCY): ' + str(record.issuing_bank.lc_limit) + '\n' + 
-                    'Posted LC Amount (LCY): ' + str(sum_lc) + '\n' +
-                    'Available LC Balance (LCY): ' + str(record.issuing_bank.lc_limit - sum_lc))
+                    'Current LC Amount (LCY): ' + '{:,.2f}'.format(record.lc_amount_lcy) + '\n' + '\n' +
+                    'Bank LC Limit (LCY): ' + '{:,.2f}'.format(record.issuing_bank.lc_limit) + '\n' + 
+                    'Posted LC Amount (LCY): ' + '{:,.2f}'.format(sum_lc) + '\n' +
+                    'Available LC Balance (LCY): ' + '{:,.2f}'.format(record.issuing_bank.lc_limit - sum_lc))
   else:
     raise UserError('LC Limit of the Selected Issuing Bank must be Specified.')
 else:
@@ -167,10 +167,10 @@ if record.name == 'New':
     
     if (record.lc_amount_lcy + sum_lc) > record.issuing_bank.lc_limit:
       raise UserError('Current LC Amount must be within the Available LC Balance.' + '\n' +
-                    'Current LC Amount (LCY): ' + str(record.lc_amount_lcy) + '\n' + '\n' +
-                    'Bank LC Limit (LCY): ' + str(record.issuing_bank.lc_limit) + '\n' + 
-                    'Posted LC Amount (LCY): ' + str(sum_lc) + '\n' +
-                    'Available LC Balance (LCY): ' + str(record.issuing_bank.lc_limit - sum_lc))
+                    'Current LC Amount (LCY): ' + '{:,.2f}'.format(record.lc_amount_lcy) + '\n' + '\n' +
+                    'Bank LC Limit (LCY): ' + '{:,.2f}'.format(record.issuing_bank.lc_limit) + '\n' + 
+                    'Posted LC Amount (LCY): ' + '{:,.2f}'.format(sum_lc) + '\n' +
+                    'Available LC Balance (LCY): ' + '{:,.2f}'.format(record.issuing_bank.lc_limit - sum_lc))
   else:
     raise UserError('LC Limit of the Selected Issuing Bank must be Specified.')
 else:
@@ -319,10 +319,10 @@ if record.issuing_bank.id != 0:
     
     if (record.lc_amount_lcy + sum_lc) > record.issuing_bank.lc_limit:
       raise UserError('Current LC Amount must be within the Available LC Balance.' + '\n' +
-                    'Current LC Amount (LCY): ' + str(record.lc_amount_lcy) + '\n' + '\n' +
-                    'Bank LC Limit (LCY): ' + str(record.issuing_bank.lc_limit) + '\n' + 
-                    'Posted LC Amount (LCY): ' + str(sum_lc) + '\n' +
-                    'Available LC Balance (LCY): ' + str(record.issuing_bank.lc_limit - sum_lc))
+                    'Current LC Amount (LCY): ' + '{:,.2f}'.format(record.lc_amount_lcy) + '\n' + '\n' +
+                    'Bank LC Limit (LCY): ' + '{:,.2f}'.format(record.issuing_bank.lc_limit) + '\n' + 
+                    'Posted LC Amount (LCY): ' + '{:,.2f}'.format(sum_lc) + '\n' +
+                    'Available LC Balance (LCY): ' + '{:,.2f}'.format(record.issuing_bank.lc_limit - sum_lc))
   else:
     raise UserError('LC Limit of the Selected Issuing Bank must be Specified.')
 else:
