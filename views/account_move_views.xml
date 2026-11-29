@@ -763,10 +763,10 @@
     <!-- STRIPPED xpath: numeric button ref unresolvable -->
     
     <xpath expr="//header/button[@name='action_post'][2]" position="attributes">
-      <attribute name="invisible">((rug_acc_updated == False) and ((rug_rejected == False) and (rug_confirmed == True))) or (((bg_sent == False) and (bank_guarantee_notification == True)) or (((credit_note_approved == False) and (move_type == 'out_refund')) or (((currency_rate_updated == False) and (x_studio_pr_type_1 == 'Import')) or (((update_consignment == False) and (x_studio_pr_type_1 == 'Import')) or ((move_type == 'entry') or ((auto_post == True) or ((state != 'draft') or ((bank_guarantee_validation == True) or (credit_limit_validation == True)))))))))</attribute></xpath>
+      <attribute name="invisible">((rug_acc_updated == False) and ((rug_rejected == False) and (rug_confirmed == True))) or (((bg_sent == False) and (bank_guarantee_notification == True)) or (((credit_note_approved == False) and (move_type == 'out_refund')) or (((currency_rate_updated == False) and (purchase_type == 'Import')) or (((update_consignment == False) and (purchase_type == 'Import')) or ((move_type == 'entry') or ((auto_post == True) or ((state != 'draft') or ((bank_guarantee_validation == True) or (credit_limit_validation == True)))))))))</attribute></xpath>
     
     <xpath expr="//sheet/notebook/page/field[@name='invoice_line_ids']" position="attributes">
-      <attribute name="readonly">((update_consignment == True) and (x_studio_pr_type_1 == 'Import')) or (state == 'posted')</attribute></xpath>
+      <attribute name="readonly">((update_consignment == True) and (purchase_type == 'Import')) or (state == 'posted')</attribute></xpath>
     
     <xpath expr="//header/button[@name='action_post'][2]" position="before">
       <!-- STRIPPED action button aid=1852 unresolvable -->

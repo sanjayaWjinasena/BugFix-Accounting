@@ -11,7 +11,6 @@
   <record id="model_rm_gross_margin_comp" model="ir.model"><field name="name">rm_gross_margin_comp</field><field name="model">rm_gross_margin_comp</field></record>
   <record id="model_temp_actual_budget" model="ir.model"><field name="name">temp_actual_budget</field><field name="model">temp_actual_budget</field></record>
   <record id="model_temp_tp_invoice_line" model="ir.model"><field name="name">temp_tp_invoice_line</field><field name="model">temp_tp_invoice_line</field></record>
-  <record id="model_x_test_rm_gross_margin" model="ir.model"><field name="name">x_test_rm_gross_margin</field><field name="model">x_test_rm_gross_margin</field></record>
   <record id="model_consignment_charge_h" model="ir.model"><field name="name">X Consignment Charge H</field><field name="model">consignment_charge_h</field></record>
   <record id="model_lc_header" model="ir.model"><field name="name">X Lc Header</field><field name="model">lc_header</field></record>
   <record id="model_misc_charge_codes" model="ir.model"><field name="name">X Misc Charge Codes</field><field name="model">misc_charge_codes</field></record>

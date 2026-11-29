@@ -25,7 +25,6 @@ from . import rm_daily_s1
 from . import rm_daily_s2
 from . import rm_daily_s3
 from . import rm_daily_sales_repor
-from . import x_rm_date_test
 from . import rm_gross_margin_actu
 from . import rm_gross_margin_esti
 from . import rm_gross_margin_esti_line_7e86d
@@ -43,9 +42,6 @@ from . import temp_actual_budget
 from . import temp_tp_invoice_head
 from . import temp_tp_invoice_line
 from . import temp_estimated
-from . import x_test_rm_gross_margin
 from . import tp_invoice_header
 from . import tp_invoice_line
 
-from . import x_rm_date_test_gap
-from . import x_test_rm_gross_margin_gap

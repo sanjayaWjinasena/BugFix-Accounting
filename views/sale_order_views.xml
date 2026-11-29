@@ -48,7 +48,7 @@
         <!-- Smart buttons: Budget count + Payments count.
              `type="action"` targets act_window xmlids; the <field
              widget="statinfo"> renders the count as the button label.
-             Double-x prefix (x_x_studio_...) is Studio's convention for
+             The *_count fields are Studio's convention for
              smart-button count computes — see BugFix-Sales/models/
              sale_order.py lines 30-33.  -->
         <xpath expr="//div[@name='button_box']" position="inside">

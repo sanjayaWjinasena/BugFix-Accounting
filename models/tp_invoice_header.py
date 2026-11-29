@@ -141,7 +141,7 @@ class XTpInvoiceHeader(models.Model):
             ["tp_id"],
         )
         counts = {
-            r["tp_id"][0]: r["x_studio_tp_id_count"] for r in results if r.get("tp_id")
+            r["tp_id"][0]: r["tp_id_count"] for r in results if r.get("tp_id")
         }
         for rec in self:
             rec.tp_id__account_move_count = counts.get(rec.id, 0)

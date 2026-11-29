@@ -9,7 +9,6 @@ access_rm_customer_wise_inv_user,rm_customer_wise_inv user access,model_rm_custo
 access_rm_gross_margin_comp_user,rm_gross_margin_comp user access,model_rm_gross_margin_comp,base.group_user,1,1,1,1
 access_temp_actual_budget_user,temp_actual_budget user access,model_temp_actual_budget,base.group_user,1,1,1,1
 access_temp_tp_invoice_line_user,temp_tp_invoice_line user access,model_temp_tp_invoice_line,base.group_user,1,1,1,1
-access_x_test_rm_gross_margin_user,x_test_rm_gross_margin user access,model_x_test_rm_gross_margin,base.group_user,1,1,1,1
 access_consignment_charge_h_user,consignment_charge_h user access,model_consignment_charge_h,base.group_user,1,1,1,1
 access_lc_header_user,lc_header user access,model_lc_header,base.group_user,1,1,1,1
 access_misc_charge_codes_user,misc_charge_codes user access,model_misc_charge_codes,base.group_user,1,1,1,1
@@ -53,8 +52,6 @@ access_rm_daily_s3_group_user,RM Daily S3 group_user,BugFix-Accounting.model_rm_
 access_rm_daily_s3_group_system,RM Daily S3 group_system,BugFix-Accounting.model_rm_daily_s3,base.group_system,1,1,1,1
 access_rm_daily_sales_report_group_user,RM Daily Sales Report group_user,BugFix-Accounting.model_rm_daily_sales_repor,base.group_user,1,0,0,0
 access_rm_daily_sales_report_group_system,RM Daily Sales Report group_system,BugFix-Accounting.model_rm_daily_sales_repor,base.group_system,1,1,1,1
-access_1530_rm_date_test_group_user,RM Date Test group_user,BugFix-Accounting.model_x_rm_date_test,base.group_user,1,0,0,0
-access_1529_rm_date_test_group_system,RM Date Test group_system,BugFix-Accounting.model_x_rm_date_test,base.group_system,1,1,1,1
 access_rm_gross_margin_actuals_group_user_2,RM Gross Margin - Actuals group_user,BugFix-Accounting.model_rm_gross_margin_actu,base.group_user,1,0,0,0
 access_rm_gross_margin_actuals_group_system_2,RM Gross Margin - Actuals group_system,BugFix-Accounting.model_rm_gross_margin_actu,base.group_system,1,1,1,1
 access_rm_gross_margin_comparison_group_user_2,RM Gross Margin - Comparison group_user,BugFix-Accounting.model_rm_gross_margin_comp,base.group_user,1,0,0,0
@@ -91,8 +88,6 @@ access_temp_tp_invoice_header_group_user,Temp TP Invoice Header group_user,BugFi
 access_temp_tp_invoice_header_group_system,Temp TP Invoice Header group_system,BugFix-Accounting.model_temp_tp_invoice_head,base.group_system,1,1,1,1
 access_temp_tp_invoice_line_group_user,Temp TP Invoice Line group_user,BugFix-Accounting.model_temp_tp_invoice_line,base.group_user,1,0,0,0
 access_temp_tp_invoice_line_group_system,Temp TP Invoice Line group_system,BugFix-Accounting.model_temp_tp_invoice_line,base.group_system,1,1,1,1
-access_8577_test___rm_gross_margin___actuals_group_user,Test - RM Gross Margin - Actuals group_user,BugFix-Accounting.model_x_test_rm_gross_margin,base.group_user,1,1,1,0
-access_8576_test___rm_gross_margin___actuals_group_system,Test - RM Gross Margin - Actuals group_system,BugFix-Accounting.model_x_test_rm_gross_margin,base.group_system,1,1,1,1
 access_tp_invoice_header_group_user,TP Invoice Header group_user,BugFix-Accounting.model_tp_invoice_header,base.group_user,1,0,0,0
 access_tp_invoice_header_group_system,TP Invoice Header group_system,BugFix-Accounting.model_tp_invoice_header,base.group_system,1,1,1,1
 access_tp_invoice_line_group_user,TP Invoice Line group_user,BugFix-Accounting.model_tp_invoice_line,base.group_user,1,0,0,0
@@ -109,8 +104,6 @@ access_rm_prod_summary_split_group_user,RM Prod. Summary Split group_user,BugFix
 access_rm_prod_summary_split_group_system,RM Prod. Summary Split group_system,BugFix-Accounting.model_rm_prod_summary_spli,base.group_system,1,1,1,1
 access_rm_sales_prod_purch_group_user,RM Sales Prod. Purch. group_user,BugFix-Accounting.model_rm_sales_prod_purch,base.group_user,1,0,0,0
 access_rm_sales_prod_purch_group_system,RM Sales Prod. Purch. group_system,BugFix-Accounting.model_rm_sales_prod_purch,base.group_system,1,1,1,1
-access_8577_test_rm_gross_margin_actuals_group_user,Test - RM Gross Margin - Actuals group_user,BugFix-Accounting.model_x_test_rm_gross_margin,base.group_user,1,1,1,0
-access_8576_test_rm_gross_margin_actuals_group_system,Test - RM Gross Margin - Actuals group_system,BugFix-Accounting.model_x_test_rm_gross_margin,base.group_system,1,1,1,1
 access_rm_gross_margin_esti_lines_group_user,Rm Gross Margin Esti  Lines group_user,BugFix-Accounting.model_rm_gross_margin_esti_line_7e86d,base.group_user,1,0,0,0
 access_rm_gross_margin_esti_lines_group_user_2,Rm Gross Margin Esti  Lines group_user,BugFix-Accounting.model_rm_gross_margin_esti_line_7e86d,base.group_user,1,0,0,0
 access_rm_gross_margin_esti_lines_group_system,Rm Gross Margin Esti  Lines group_system,BugFix-Accounting.model_rm_gross_margin_esti_line_7e86d,base.group_system,1,1,1,1

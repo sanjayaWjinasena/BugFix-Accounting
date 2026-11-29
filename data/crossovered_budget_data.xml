@@ -111,5 +111,20 @@ if record.state == 'confirm':
       <field name="field_id" ref="BugFix-Accounting.field_crossovered_budget__confirm_validation"/>
       <field name="json_value">"The project budget can't be confirmed until all the PRs are updated. "</field>
     </record>
+    <!-- Moved from data/x_test_rm_gross_margin_data.xml (that Studio test model was removed). -->
+<!-- upgrade-testing: points at a specific record (company/user/partner/location/stage...), not shipped (company/user specific):
+    <record id="default_573_crossovered_budget_total" model="ir.default">
+      <field name="field_id" ref="BugFix-Accounting.field_crossovered_budget__total"/>
+      <field name="json_value">"0"</field>
+      <field name="company_id" ref="seed_master_data_and_settings.company_jinasena_pvt_ltd"/>
+    </record>
+    -->
+    <!-- upgrade-testing: points at a specific record (company/user/partner/location/stage...), not shipped (company/user specific):
+    <record id="default_574_crossovered_budget_currency_id" model="ir.default">
+      <field name="field_id" ref="BugFix-Accounting.field_crossovered_budget__currency_id"/>
+      <field name="json_value">145</field>
+      <field name="company_id" ref="seed_master_data_and_settings.company_jinasena_pvt_ltd"/>
+    </record>
+    -->
     </data>
 </odoo>

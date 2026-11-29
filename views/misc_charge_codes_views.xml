@@ -90,7 +90,7 @@
                 <field name="description" string="Description"/>
                 <field name="charge_group" string="Charge Group" help="The grouping which determines whether the line is of a Charge, Duty or Tax."/>
                 <field name="debit_acc_type" help="Whether the cost of the Charge/Duty/Tax to be loaded to the item or ledger."/>
-                <!-- v141: x_studio_{charges,duties,taxes}_line_id moved to BugFix-Purchase; re-added there by views/x_misc_charge_codes_link_fields.xml -->
+                <!-- v141: {charges,duties,taxes}_line_id moved to BugFix-Purchase; re-added there by views/x_misc_charge_codes_link_fields.xml -->
               </xpath>
             </data>
         </field>
@@ -121,7 +121,7 @@
                 <field name="credit_acc_type" string="Credit Acc. Type" required="1" column_invisible="1"/>
                 <field name="credit_account" string="Credit Account" column_invisible="1" readonly="credit_acc_type == 'Item'"/>
                 <field name="system_entry" string="System Entry" column_invisible="1"/>
-                <!-- v141: x_studio_{charges,duties,taxes}_line_id moved to BugFix-Purchase; re-added there by views/x_misc_charge_codes_link_fields.xml -->
+                <!-- v141: {charges,duties,taxes}_line_id moved to BugFix-Purchase; re-added there by views/x_misc_charge_codes_link_fields.xml -->
               </xpath>
             </data>
         </field>
