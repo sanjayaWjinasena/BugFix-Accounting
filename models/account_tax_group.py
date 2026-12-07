@@ -1,7 +1,5 @@
-# -*- coding: utf-8 -*-
-from odoo import fields, models
+from odoo import models
 
 
 class AccountTaxGroup(models.Model):
-    _inherit = 'account.tax.group'
-
+    _inherit = "account.tax.group"

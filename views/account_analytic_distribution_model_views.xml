@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Flags copied into account_mandatory by the "Update Analytic Tag Parameters"
+       automations (see models/account_analytic_distribution_model.py). -->
+  <record id="account_analytic_distribution_model_form_mandatory" model="ir.ui.view">
+    <field name="name">account.analytic.distribution.model.form.mandatory</field>
+    <field name="model">account.analytic.distribution.model</field>
+    <field name="inherit_id" ref="account.account_analytic_distribution_model_form_inherit"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='company_id']" position="after">
+        <field name="partner_mandatory"/>
+        <field name="user_mandatory"/>
+        <field name="product_mandatory"/>
+        <field name="account_mandatory"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
