@@ -152,7 +152,7 @@ class AccountMoveLine(models.Model):
     related_field_CQ41C = fields.Many2one(
         "product.product",
         string="New Related Field",
-        related="product_id.product_variant_id.product_variant_id",
+        compute="_compute_template_first_variant",
         store=False,
         readonly=True,
     )
@@ -206,7 +206,7 @@ class AccountMoveLine(models.Model):
     related_field_e9NHB = fields.Char(string="New Related Field", readonly=True)
     related_field_kbp8y = fields.Char(
         string="New Related Field",
-        related="product_id.product_variant_id.display_name",
+        compute="_compute_template_first_variant",
         store=False,
         readonly=True,
     )
@@ -364,3 +364,17 @@ class AccountMoveLine(models.Model):
         related="purchase_order_id.order_line",
         readonly=True,
     )
+
+    # Studio related fields product_id.product_variant_id(.product_variant_id / .display_name):
+    # the first variant of the line product's template. As a compute that depends only on
+    # searchable fields (the related path went through the non-searchable
+    # product.product.product_variant_id, logged as "should be searchable" on every start).
+    @api.depends(
+        "product_id.product_tmpl_id.product_variant_ids",
+        "product_id.product_tmpl_id.product_variant_ids.display_name",
+    )
+    def _compute_template_first_variant(self):
+        for line in self:
+            variant = line.product_id.product_tmpl_id.product_variant_id
+            line.related_field_CQ41C = variant
+            line.related_field_kbp8y = variant.display_name or False
