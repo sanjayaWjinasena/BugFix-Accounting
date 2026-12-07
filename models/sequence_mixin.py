@@ -1,7 +1,5 @@
-# -*- coding: utf-8 -*-
-from odoo import fields, models
+from odoo import models
 
 
 class SequenceMixin(models.AbstractModel):
-    _inherit = 'sequence.mixin'
-
+    _inherit = "sequence.mixin"
