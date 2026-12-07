@@ -46,19 +46,19 @@ class AccountPayment(models.Model):
     bg_sent = fields.Boolean(
         string="BG Sent", related="move_id.bg_sent", store=True, readonly=True
     )
-    boolean_field_A32jc = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_E4oM7 = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_EoMg9 = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_MVlhn = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_RIlaO = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_XzV6D = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_bnVim = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_djczB = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_qcQya = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_xNbhc = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_xud0H = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_ydmJ5 = fields.Boolean(string="New Checkbox", store=False)
-    boolean_field_ygnit = fields.Boolean(string="New Checkbox", store=False)
+    boolean_field_A32jc = fields.Boolean(string="New Checkbox (A32jc)", store=False)
+    boolean_field_E4oM7 = fields.Boolean(string="New Checkbox (E4oM7)", store=False)
+    boolean_field_EoMg9 = fields.Boolean(string="New Checkbox (EoMg9)", store=False)
+    boolean_field_MVlhn = fields.Boolean(string="New Checkbox (MVlhn)", store=False)
+    boolean_field_RIlaO = fields.Boolean(string="New Checkbox (RIlaO)", store=False)
+    boolean_field_XzV6D = fields.Boolean(string="New Checkbox (XzV6D)", store=False)
+    boolean_field_bnVim = fields.Boolean(string="New Checkbox (bnVim)", store=False)
+    boolean_field_djczB = fields.Boolean(string="New Checkbox (djczB)", store=False)
+    boolean_field_qcQya = fields.Boolean(string="New Checkbox (qcQya)", store=False)
+    boolean_field_xNbhc = fields.Boolean(string="New Checkbox (xNbhc)", store=False)
+    boolean_field_xud0H = fields.Boolean(string="New Checkbox (xud0H)", store=False)
+    boolean_field_ydmJ5 = fields.Boolean(string="New Checkbox (ydmJ5)", store=False)
+    boolean_field_ygnit = fields.Boolean(string="New Checkbox (ygnit)", store=False)
     char_field_FnRNH = fields.Char(string="New Text", store=False)
     co = fields.Many2one(
         "consignment_header",
@@ -331,46 +331,46 @@ class AccountPayment(models.Model):
         [("Sales", "Sales"), ("Project", "Project"), ("Repair", "Repair")],
     )
     related_field_1JsOz = fields.Boolean(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (1JsOz)", readonly=True, store=False
     )
     related_field_7SPn1 = fields.Boolean(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (7SPn1)", readonly=True, store=False
     )
     related_field_DBwI2 = fields.Selection(
-        [], string="New Related Field", readonly=True, store=False
+        [], string="New Related Field (DBwI2)", readonly=True, store=False
     )
     related_field_QgLxV = fields.Boolean(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (QgLxV)", readonly=True, store=False
     )
     related_field_T4rIR = fields.Selection(
-        [], string="New Related Field", readonly=True, store=False
+        [], string="New Related Field (T4rIR)", readonly=True, store=False
     )
     related_field_VMbnh = fields.Boolean(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (VMbnh)", readonly=True, store=False
     )
     related_field_bRYM3 = fields.Selection(
-        [], string="New Related Field", readonly=True, store=False
+        [], string="New Related Field (bRYM3)", readonly=True, store=False
     )
     related_field_m4xKC = fields.Selection(
-        [], string="New Related Field", readonly=True, store=False
+        [], string="New Related Field (m4xKC)", readonly=True, store=False
     )
     related_field_nIq3I = fields.Selection(
-        [], string="New Related Field", readonly=True, store=False
+        [], string="New Related Field (nIq3I)", readonly=True, store=False
     )
     related_field_nQx1u = fields.Boolean(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (nQx1u)", readonly=True, store=False
     )
     related_field_pSJXo = fields.Char(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (pSJXo)", readonly=True, store=False
     )
     related_field_v5UEx = fields.Boolean(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (v5UEx)", readonly=True, store=False
     )
     related_field_w1zkr = fields.Selection(
-        [], string="New Related Field", readonly=True, store=False
+        [], string="New Related Field (w1zkr)", readonly=True, store=False
     )
     related_field_yj3hQ = fields.Selection(
-        [], string="New Related Field", readonly=True, store=False
+        [], string="New Related Field (yj3hQ)", readonly=True, store=False
     )
     report_type_s_cust_aging = fields.Many2one(
         "sales_report_type",
@@ -405,9 +405,9 @@ class AccountPayment(models.Model):
         readonly=True,
     )
     sales_order = fields.Many2one("sale.order")
-    selection_field_5Gimk = fields.Selection([], string="New Selection", store=False)
-    selection_field_KlNrV = fields.Selection([], string="New Selection", store=False)
-    selection_field_N6ihz = fields.Selection([], string="New Selection", store=False)
+    selection_field_5Gimk = fields.Selection([], string="New Selection (5Gimk)", store=False)
+    selection_field_KlNrV = fields.Selection([], string="New Selection (KlNrV)", store=False)
+    selection_field_N6ihz = fields.Selection([], string="New Selection (N6ihz)", store=False)
     supplier_invoice_number = fields.Char(
         string="XXX Supplier's Invoice Number (Bill Reference)",
         related="move_id.supplier_invoice_number",
