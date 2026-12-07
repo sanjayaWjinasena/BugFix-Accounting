@@ -2,7 +2,7 @@
     # upgrade-testing branch: data files below are commented out - this branch installs
     # functions only, no data is seeded.
     "name": "Jinasena : Module : Accounting",
-    "version": "17.0.0.0.159",
+    "version": "17.0.0.0.160",
     "summary": "Studio-to-Python port for BugFix-Accounting",
     "author": "Jinasena Agricultural Machinery (Pvt) Ltd.",
     "category": "Accounting",
@@ -111,11 +111,14 @@
     #     Verified acyclic (bank-data depends on account/hr/hr_payroll/base
     #     only). Root cause of the v0.0.22 install failure — rule captured
     #     as feedback-pin-source-verification in project memory.
-    # v0.0.44 addition:
+    # v0.0.44 addition (removed again in 17.0.0.0.160, see below):
     #   * seed_master_data_and_settings - needed for the
     #     srv_sls_credit_note_notify_tharaka child action which uses
     #     activity_user_id=seed_master_data_and_settings.user_146 (Tharaka
     #     Herath). No cycle: seed only depends on base/stock/hr/mail.
+    # 17.0.0.0.160: dependency dropped - the user_146 / company references are
+    #   commented out (records pinned to one company/user are not shipped), so
+    #   nothing in this app uses the seed module any more.
     # v0.0.49: Restore "Pump Price Costing" form tab on sales_report_model.
     #   * views/x_sales_report_model_studio_ported_v2.xml: the
     #     `<page name="studio_page_l5MQG" invisible="1"/>` stub added
@@ -212,7 +215,6 @@
         "BugFix-Project",
         "BugFix-Sales",
         "bank-data",
-        "seed_master_data_and_settings",
     ],
     # v0.0.2: data XMLs populated from Clear-DB snapshot via
     # scripts/populate_data_xmls.py (13 server actions, 22
