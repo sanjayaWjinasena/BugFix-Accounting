@@ -141,77 +141,77 @@ class AccountMoveLine(models.Model):
         readonly=True,
     )
     related_field_5LBku = fields.Char(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (5LBku)", readonly=True, store=False
     )
     related_field_5j5_1isv2aad6 = fields.Char(
-        string="New Related Field",
+        string="New Related Field (5j5_1isv2aad6)",
         related="contract_id.employee_id.occupation_code",
         store=True,
         readonly=True,
     )
     related_field_CQ41C = fields.Many2one(
         "product.product",
-        string="New Related Field",
+        string="New Related Field (CQ41C)",
         compute="_compute_template_first_variant",
         store=False,
         readonly=True,
     )
     related_field_CvPMn = fields.Char(
-        string="New Related Field",
+        string="New Related Field (CvPMn)",
         related="product_id.many2one_field_8eWzY.item_ids.price",
         store=False,
         readonly=True,
     )
-    related_field_FWW4G = fields.Float(string="New Related Field", readonly=True)
+    related_field_FWW4G = fields.Float(string="New Related Field (FWW4G)", readonly=True)
     related_field_HFHrh = fields.Char(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (HFHrh)", readonly=True, store=False
     )
     related_field_HO3gE = fields.Char(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (HO3gE)", readonly=True, store=False
     )
     related_field_MnJZJ = fields.Char(
-        string="New Related Field", readonly=True, store=False
+        string="New Related Field (MnJZJ)", readonly=True, store=False
     )
-    related_field_Nf3SX = fields.Float(string="New Related Field", readonly=True)
+    related_field_Nf3SX = fields.Float(string="New Related Field (Nf3SX)", readonly=True)
     related_field_SORzX = fields.Integer(
-        string="New Related Field",
+        string="New Related Field (SORzX)",
         related="move_id.journal_id.id",
         store=True,
         readonly=True,
     )
     related_field_VzwUx = fields.Integer(
-        string="New Related Field",
+        string="New Related Field (VzwUx)",
         related="move_id.journal_id.id",
         store=True,
         readonly=True,
     )
     related_field_WVIs6 = fields.Char(
-        string="New Related Field",
+        string="New Related Field (WVIs6)",
         compute="_compute_related_field_WVIs6",
         store=False,
         readonly=True,
     )
     related_field_X2pdt = fields.Float(
-        string="New Related Field",
+        string="New Related Field (X2pdt)",
         related="product_id.many2one_field_8eWzY.item_ids.fixed_price",
         store=True,
         readonly=True,
     )
     related_field_aD9tj = fields.Float(
-        string="New Related Field",
+        string="New Related Field (aD9tj)",
         related="product_id.many2one_field_8eWzY.item_ids.fixed_price",
         store=True,
         readonly=True,
     )
-    related_field_e9NHB = fields.Char(string="New Related Field", readonly=True)
+    related_field_e9NHB = fields.Char(string="New Related Field (e9NHB)", readonly=True)
     related_field_kbp8y = fields.Char(
-        string="New Related Field",
+        string="New Related Field (kbp8y)",
         compute="_compute_template_first_variant",
         store=False,
         readonly=True,
     )
     related_field_lBjdh = fields.Float(
-        string="New Related Field",
+        string="New Related Field (lBjdh)",
         related="product_id.list_price",
         store=False,
         readonly=True,
@@ -360,7 +360,7 @@ class AccountMoveLine(models.Model):
                 rec.credit_limit_2 = 0
 
     related_field_zy8mz = fields.One2many(
-        string="New Related Field",
+        string="New Related Field (zy8mz)",
         related="purchase_order_id.order_line",
         readonly=True,
     )

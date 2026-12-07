@@ -44,7 +44,7 @@ class XPumpPriceCosting(models.Model):
     accounting_discount = fields.Float(string="Discount")
     distributor_addition = fields.Float()
     factory_oh = fields.Float(string="Factory OH")
-    float_field_YMvHy = fields.Float(string="New Decimal")
+    float_field_YMvHy = fields.Float(string="New Decimal (YMvHy)")
     idling_rate = fields.Float(string="Idling Rate (Exc. Casting Hours)")
     idling_rate_1 = fields.Float(string="Idling Rate (Tot. Labour Hours)")
     labour = fields.Float(string="New Decimal")
