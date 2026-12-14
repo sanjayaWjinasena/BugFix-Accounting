@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Settings > Accounting > Jinasena: records the accounting code uses, per company.
+         The Cash Issued and TP Vendor Bills journals (also defined in this module) are
+         shown with the imports settings on the Purchase page (BugFix-Purchase). -->
+    <record id="res_config_settings_view_form_bugfix_accounting" model="ir.ui.view">
+        <field name="name">res.config.settings.form.bugfix.accounting</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Jinasena" name="bugfix_accounting_jinasena_setting_container">
+                    <setting id="bugfix_accounting_budget_positions" company_dependent="1"
+                             string="Project budget positions"
+                             help="Budgetary positions counted as revenue and as expenses in the project budget figures">
+                        <div class="row">
+                            <label for="budget_revenue_post_ids" string="Revenue" class="col-4"/>
+                            <field name="budget_revenue_post_ids" widget="many2many_tags" class="col-8"
+                                   domain="[('company_id', '=', company_id)]" options="{'no_create': True}"/>
+                            <label for="budget_expense_post_ids" string="Expenses" class="col-4"/>
+                            <field name="budget_expense_post_ids" widget="many2many_tags" class="col-8"
+                                   domain="[('company_id', '=', company_id)]" options="{'no_create': True}"/>
+                        </div>
+                    </setting>
+                    <setting id="bugfix_accounting_costing_categories" company_dependent="1"
+                             string="Casting categories (Costing Work Sheet)"
+                             help="Component categories whose operation hours are left out of the standard labour hours">
+                        <field name="costing_excluded_categ_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </setting>
+                    <setting id="bugfix_accounting_epf_etf_rules" company_dependent="1"
+                             string="EPF / ETF salary rules"
+                             help="Salary rules whose journal items make the EPF and ETF schedules and contributions">
+                        <div class="row">
+                            <label for="epf_employer_rule_id" string="EPF employer (12%)" class="col-5"/>
+                            <field name="epf_employer_rule_id" class="col-7" options="{'no_create': True}"/>
+                            <label for="epf_employee_rule_id" string="EPF employee (8%)" class="col-5"/>
+                            <field name="epf_employee_rule_id" class="col-7" options="{'no_create': True}"/>
+                            <label for="etf_rule_id" string="ETF (3%)" class="col-5"/>
+                            <field name="etf_rule_id" class="col-7" options="{'no_create': True}"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

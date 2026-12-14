@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class AccountMoveLine(models.Model):
@@ -278,52 +279,100 @@ class AccountMoveLine(models.Model):
         store=True,
     )
 
+    # Which EPF / ETF salary rule (Settings > Accounting > Jinasena) a journal item
+    # comes from; payroll journal items carry the salary rule's name as their label.
+    _PAYROLL_RULE_FIELDS = {
+        "epf_employer": "epf_employer_rule_id",
+        "epf_employee": "epf_employee_rule_id",
+        "etf": "etf_rule_id",
+    }
+    payroll_contribution = fields.Selection(
+        [
+            ("epf_employer", "EPF employer"),
+            ("epf_employee", "EPF employee"),
+            ("etf", "ETF"),
+        ],
+        compute="_compute_payroll_contribution",
+        search="_search_payroll_contribution",
+        help="The configured EPF / ETF salary rule this journal item comes from.",
+    )
+
+    def _payroll_rule_name(self, kind):
+        """Label of the company's configured salary rule of that kind, or False."""
+        self.ensure_one()
+        return self.company_id[self._PAYROLL_RULE_FIELDS[kind]].name or False
+
+    @api.depends("name", "company_id")
+    def _compute_payroll_contribution(self):
+        for rec in self:
+            rec.payroll_contribution = next(
+                (
+                    kind
+                    for kind in self._PAYROLL_RULE_FIELDS
+                    if rec.name and rec.name == rec._payroll_rule_name(kind)
+                ),
+                False,
+            )
+
+    def _search_payroll_contribution(self, operator, value):
+        if operator not in ("=", "in"):
+            raise NotImplementedError(operator)
+        kinds = [value] if operator == "=" else list(value)
+        domains = []
+        for kind in kinds:
+            fname = self._PAYROLL_RULE_FIELDS.get(kind)
+            for company in self.env.companies if fname else ():
+                rule = company[fname]
+                if rule:
+                    domains.append(
+                        [("company_id", "=", company.id), ("name", "=", rule.name)]
+                    )
+        return expression.OR(domains) if domains else expression.FALSE_DOMAIN
+
+    def _paired_epf_line(self, kind):
+        """The other EPF line of the same employee (analytic) and date."""
+        name = self._payroll_rule_name(kind)
+        if not name or not self.distribution_analytic_account_ids:
+            return self.browse()
+        return self.search(
+            [
+                (
+                    "distribution_analytic_account_ids",
+                    "in",
+                    self.distribution_analytic_account_ids.ids,
+                ),
+                ("name", "=", name),
+                ("date", "=", self.date),
+            ],
+            limit=1,
+        )
+
     @api.depends("distribution_analytic_account_ids", "journal_id", "name", "date")
     def _compute_employers_contribution(self):
-        AML = self.env["account.move.line"]
         for rec in self:
             value = 0
-            if rec.name == "EPF 12%":
+            employer = rec._payroll_rule_name("epf_employer")
+            employee = rec._payroll_rule_name("epf_employee")
+            if employer and rec.name == employer:
                 value = abs(rec.amount_currency or 0)
-            elif rec.name == "EPF 8%" and rec.distribution_analytic_account_ids:
-                etf = AML.search(
-                    [
-                        (
-                            "distribution_analytic_account_ids",
-                            "in",
-                            rec.distribution_analytic_account_ids.ids,
-                        ),
-                        ("name", "=", "EPF 12%"),
-                        ("date", "=", rec.date),
-                    ],
-                    limit=1,
-                )
-                if etf:
-                    value = abs(etf.amount_currency or 0)
+            elif employee and rec.name == employee:
+                pair = rec._paired_epf_line("epf_employer")
+                if pair:
+                    value = abs(pair.amount_currency or 0)
             rec.employers_contribution = value
 
     @api.depends("distribution_analytic_account_ids", "journal_id", "name", "date")
     def _compute_members_contribution(self):
-        AML = self.env["account.move.line"]
         for rec in self:
             value = 0
-            if rec.name == "EPF 8%":
+            employer = rec._payroll_rule_name("epf_employer")
+            employee = rec._payroll_rule_name("epf_employee")
+            if employee and rec.name == employee:
                 value = abs(rec.amount_currency or 0)
-            elif rec.name == "EPF 12%" and rec.distribution_analytic_account_ids:
-                epf = AML.search(
-                    [
-                        (
-                            "distribution_analytic_account_ids",
-                            "in",
-                            rec.distribution_analytic_account_ids.ids,
-                        ),
-                        ("name", "=", "EPF 8%"),
-                        ("date", "=", rec.date),
-                    ],
-                    limit=1,
-                )
-                if epf:
-                    value = abs(epf.amount_currency or 0)
+            elif employer and rec.name == employer:
+                pair = rec._paired_epf_line("epf_employee")
+                if pair:
+                    value = abs(pair.amount_currency or 0)
             rec.members_contribution = value
 
     @api.depends("members_contribution", "employers_contribution")

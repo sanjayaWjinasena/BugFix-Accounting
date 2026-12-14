@@ -44,4 +44,5 @@ from . import temp_tp_invoice_line
 from . import temp_estimated
 from . import tp_invoice_header
 from . import tp_invoice_line
-
+from . import res_company
+from . import res_config_settings
