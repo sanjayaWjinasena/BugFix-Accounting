@@ -722,7 +722,7 @@ if record.type == 'Advance Payment':
   if con_header:
     journal = company.vendor_despatch_journal_id
     if not journal:
-     raise UserError('Set the Vendor Despatch Journal for %s in Settings (Purchase > Imports Ledger Setup). Process terminated.' % company.name)
+     raise UserError('Bill %s: no Vendor Despatch Journal is set for %s, so the vendor despatch reversal of consignment %s cannot be posted. Set it in Settings > Purchase > Imports Ledger Setup > Vendor Despatch Journal, then try again.' % (record.display_name, company.name, con_header.name))
            
     if con_header.vendor_dispatch == True:
       grand_total_amount = total_amount * con_header.vendor_dispatch_exchange_rate
@@ -1690,7 +1690,7 @@ if record.partner_id.customer_rank > 0:
   if con_header:
     journal = company.vendor_despatch_journal_id
     if not journal:
-     raise UserError('Set the Vendor Despatch Journal for %s in Settings (Purchase > Imports Ledger Setup). Process terminated.' % company.name)
+     raise UserError('Bill %s: no Vendor Despatch Journal is set for %s, so the vendor despatch reversal of consignment %s cannot be posted. Set it in Settings > Purchase > Imports Ledger Setup > Vendor Despatch Journal, then try again.' % (record.display_name, company.name, con_header.name))
            
     if con_header.vendor_dispatch == True:
       grand_total_amount = total_amount * con_header.vendor_dispatch_exchange_rate
