@@ -170,7 +170,7 @@ class CrossoveredBudget(models.Model):
         for rec in self:
             total = 0
             for line in rec.crossovered_budget_line:
-                if line.general_budget_id.name == "Revenue":
+                if line.general_budget_id in rec.company_id.budget_revenue_post_ids:
                     total += line.planned_amount
             rec.project_value = total
 
@@ -179,7 +179,7 @@ class CrossoveredBudget(models.Model):
         for rec in self:
             expense = 0
             for line in rec.crossovered_budget_line:
-                if line.general_budget_id.name == "Expenses":
+                if line.general_budget_id in rec.company_id.budget_expense_post_ids:
                     expense -= line.planned_amount
             rec.total_project_expenses = expense
 
@@ -188,7 +188,7 @@ class CrossoveredBudget(models.Model):
         for rec in self:
             total = 0
             for line in rec.crossovered_budget_line:
-                if line.general_budget_id.name == "Revenue":
+                if line.general_budget_id in rec.company_id.budget_revenue_post_ids:
                     total += line.practical_amount
             rec.actual_invoiced_amount = total
 
@@ -197,7 +197,7 @@ class CrossoveredBudget(models.Model):
         for rec in self:
             expense = 0
             for line in rec.crossovered_budget_line:
-                if line.general_budget_id.name == "Expenses":
+                if line.general_budget_id in rec.company_id.budget_expense_post_ids:
                     expense -= line.practical_amount
             rec.actual_expenses_incurred = expense
 

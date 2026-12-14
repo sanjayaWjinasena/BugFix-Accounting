@@ -287,7 +287,7 @@ if record.name == 'New':
 
                 for component_operation in component_bom.operation_ids:
 
-                  if bom_lines.product_id.categ_id.name != 'RM-GE-26':
+                  if bom_lines.product_id.categ_id not in company.costing_excluded_categ_ids:
 
                     standard_count += component_operation.time_cycle
 
@@ -4641,7 +4641,7 @@ if record.name == 'New':
 
                 for component_operation in component_bom.operation_ids:
 
-                  if bom_lines.product_id.categ_id.name != 'RM-GE-26':
+                  if bom_lines.product_id.categ_id not in company.costing_excluded_categ_ids:
 
                     standard_count += component_operation.time_cycle
 
@@ -7323,7 +7323,7 @@ if record.report_type:
 
                 for component_operation in component_bom.operation_ids:
 
-                  if bom_lines.product_id.categ_id.name != 'RM-GE-26':
+                  if bom_lines.product_id.categ_id not in company.costing_excluded_categ_ids:
 
                     standard_count += component_operation.time_cycle
 
