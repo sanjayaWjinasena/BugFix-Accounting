@@ -720,9 +720,9 @@ if record.type == 'Advance Payment':
   con_header = env['consignment_header'].search([('id', '=', record.consignment_no.id)],limit=1)
   grand_total_amount = 0
   if con_header:
-    journal = env['account.journal'].search([('name', '=', 'Vendor Despatch'),('company_id', '=', company.id)], limit=1) 
+    journal = company.vendor_despatch_journal_id
     if not journal:
-     raise UserError('The required journal has not been setup. Process terminated.')
+     raise UserError('Bill %s: no Vendor Despatch Journal is set for %s, so the vendor despatch reversal of consignment %s cannot be posted. Set it in Settings > Purchase > Imports Ledger Setup > Vendor Despatch Journal, then try again.' % (record.display_name, company.name, con_header.name))
            
     if con_header.vendor_dispatch == True:
       grand_total_amount = total_amount * con_header.vendor_dispatch_exchange_rate
@@ -1688,9 +1688,9 @@ if record.partner_id.customer_rank > 0:
   con_header = env['consignment_header'].search([('id', '=', record.consignment_no.id)],limit=1)
   grand_total_amount = 0
   if con_header:
-    journal = env['account.journal'].search([('name', '=', 'Vendor Despatch'),('company_id', '=', company.id)], limit=1) 
+    journal = company.vendor_despatch_journal_id
     if not journal:
-     raise UserError('The required journal has not been setup. Process terminated.')
+     raise UserError('Bill %s: no Vendor Despatch Journal is set for %s, so the vendor despatch reversal of consignment %s cannot be posted. Set it in Settings > Purchase > Imports Ledger Setup > Vendor Despatch Journal, then try again.' % (record.display_name, company.name, con_header.name))
            
     if con_header.vendor_dispatch == True:
       grand_total_amount = total_amount * con_header.vendor_dispatch_exchange_rate
@@ -2147,7 +2147,7 @@ else:
   sum_total = 0
 
   if record.cre != False:
-    journal = env['account.journal'].search([('name', '=', 'Cash Issued'),('company_id', '=', company.id)], limit=1) 
+    journal = company.cash_issued_journal_id
     if journal:
       cash_issued = env['account.move'].search([('cre', '=', record.cre.id),('journal_id', '=', journal.id),('state', '=', 'posted')]) 
       if cash_issued:

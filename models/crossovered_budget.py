@@ -170,7 +170,7 @@ class CrossoveredBudget(models.Model):
         for rec in self:
             total = 0
             for line in rec.crossovered_budget_line:
-                if line.general_budget_id.name == "Revenue":
+                if line.general_budget_id in rec.company_id.budget_revenue_post_ids:
                     total += line.planned_amount
             rec.project_value = total
 
@@ -179,7 +179,7 @@ class CrossoveredBudget(models.Model):
         for rec in self:
             expense = 0
             for line in rec.crossovered_budget_line:
-                if line.general_budget_id.name == "Expenses":
+                if line.general_budget_id in rec.company_id.budget_expense_post_ids:
                     expense -= line.planned_amount
             rec.total_project_expenses = expense
 
@@ -188,7 +188,7 @@ class CrossoveredBudget(models.Model):
         for rec in self:
             total = 0
             for line in rec.crossovered_budget_line:
-                if line.general_budget_id.name == "Revenue":
+                if line.general_budget_id in rec.company_id.budget_revenue_post_ids:
                     total += line.practical_amount
             rec.actual_invoiced_amount = total
 
@@ -197,7 +197,7 @@ class CrossoveredBudget(models.Model):
         for rec in self:
             expense = 0
             for line in rec.crossovered_budget_line:
-                if line.general_budget_id.name == "Expenses":
+                if line.general_budget_id in rec.company_id.budget_expense_post_ids:
                     expense -= line.practical_amount
             rec.actual_expenses_incurred = expense
 
@@ -347,3 +347,32 @@ class CrossoveredBudgetGap(models.Model):
     _inherit = "crossovered.budget"
 
     currency_id = fields.Many2one(comodel_name="res.currency")
+
+
+class SaleOrder(models.Model):
+    _inherit = "sale.order"
+
+    # "Budgets" smart button count. The field is declared in BugFix-Sales; its
+    # compute lives here because crossovered.budget.created_from_sales_order_1
+    # is defined in this module, which loads after BugFix-Sales.
+    created_from_sales_order_1_crossovered_budget_count = fields.Integer(
+        compute="_compute_created_from_sales_order_1_crossovered_budget_count"
+    )
+
+    def _compute_created_from_sales_order_1_crossovered_budget_count(self):
+        """Count for the "Budgets" smart button."""
+        target = self.env["crossovered.budget"]
+        counts = {}
+        if target.check_access_rights("read", raise_exception=False):
+            counts = {
+                order.id: count
+                for order, count in target._read_group(
+                    [("created_from_sales_order_1", "in", self._origin.ids)],
+                    ["created_from_sales_order_1"],
+                    ["__count"],
+                )
+            }
+        for rec in self:
+            rec.created_from_sales_order_1_crossovered_budget_count = counts.get(
+                rec._origin.id, 0
+            )

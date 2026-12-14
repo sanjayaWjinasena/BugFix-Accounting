@@ -22,8 +22,24 @@ class XCustomCurrency(models.Model):
     sequence = fields.Integer()
     symbol = fields.Char(readonly=True)
     custom_currency_id__x_custom_currency_rate_count = fields.Integer(
-        string="Custom Currency Id count", store=False
+        string="Custom Currency Id count",
+        compute="_compute_rate_count",
+        store=False,
     )
+
+    def _compute_rate_count(self):
+        """Count the rates of each currency for the "Rates" smart button."""
+        counts = dict(
+            self.env["custom_currency_rate"]._read_group(
+                [("custom_currency_id", "in", self.ids)],
+                ["custom_currency_id"],
+                ["__count"],
+            )
+        )
+        for currency in self:
+            currency.custom_currency_id__x_custom_currency_rate_count = counts.get(
+                currency, 0
+            )
 
 
 class XCustomCurrencyGap(models.Model):

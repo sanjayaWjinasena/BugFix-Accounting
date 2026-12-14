@@ -287,3 +287,53 @@ class AccountMove(models.Model):
             rec.created_from_vendor_bill_1__account_move_count = self.env[
                 "account.move"
             ].search_count([("created_from_vendor_bill_1", "=", rec.id)])
+
+
+class StockPicking(models.Model):
+    _inherit = "stock.picking"
+
+    # Transfer smart button counts. The fields are declared in BugFix-Stock; the
+    # computes live here because account.move.create_from_transfer_1 and
+    # account.move.created_from_transfer are defined in this module.
+    create_from_transfer_1__account_move_count = fields.Integer(
+        compute="_compute_create_from_transfer_1__account_move_count"
+    )
+    created_from_transfer__account_move_count = fields.Integer(
+        compute="_compute_created_from_transfer__account_move_count"
+    )
+
+    def _compute_create_from_transfer_1__account_move_count(self):
+        """Count for the "Custom Clearance Reversal" smart button."""
+        target = self.env["account.move"]
+        counts = {}
+        if target.check_access_rights("read", raise_exception=False):
+            counts = {
+                picking.id: count
+                for picking, count in target._read_group(
+                    [("create_from_transfer_1", "in", self._origin.ids)],
+                    ["create_from_transfer_1"],
+                    ["__count"],
+                )
+            }
+        for rec in self:
+            rec.create_from_transfer_1__account_move_count = counts.get(
+                rec._origin.id, 0
+            )
+
+    def _compute_created_from_transfer__account_move_count(self):
+        """Count for the "Vend. Dispatch Reversal" smart button."""
+        target = self.env["account.move"]
+        counts = {}
+        if target.check_access_rights("read", raise_exception=False):
+            counts = {
+                picking.id: count
+                for picking, count in target._read_group(
+                    [("created_from_transfer", "in", self._origin.ids)],
+                    ["created_from_transfer"],
+                    ["__count"],
+                )
+            }
+        for rec in self:
+            rec.created_from_transfer__account_move_count = counts.get(
+                rec._origin.id, 0
+            )
