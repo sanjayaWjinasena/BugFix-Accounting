@@ -130,9 +130,7 @@ if record.state == 'draft':
         <field name="usage">base_automation</field>
         <field name="sequence">5</field>
         <field name="code"><![CDATA[
-# Customer payments only: on vendor payments Type is just a label and the
-# journal entry keeps its own accounts.
-if record.type == 'Advance Payment' and record.partner_type == 'customer':
+if record.type == 'Advance Payment':
     account = env['advance_payment_acco'].search([('id', '=', 1)], limit=1)
     if account:
         if record.partner_type == 'customer':
@@ -210,8 +208,7 @@ if records:
     <field name="state">code</field>
     <field name="usage">base_automation</field>
     <field name="binding_view_types">list,form</field>
-    <field name="code"><![CDATA[# Customer payments only: on vendor payments Type is just a label.
-if record.type == 'Advance Payment' and record.partner_type == 'customer':
+    <field name="code"><![CDATA[if record.type == 'Advance Payment':
   account = env['advance_payment_acco'].search([('id', '=', 1)], limit=1)
   if account:
     if record.partner_type == 'customer':
