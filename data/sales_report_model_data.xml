@@ -5007,7 +5007,7 @@ if record.name == 'New':
   if customer:
     for customers in customer:
       net_inv_val_day = 0
-      invoice_line =  env['account.move.line'].search([('partner_id', '=', customers.id), ('accounting_invoice_date', '=', record.as_on_date), ('status', '=', 'posted'), ('exclude_from_invoice_tab', '=', False)])
+      invoice_line =  env['account.move.line'].search([('partner_id', '=', customers.id), ('accounting_invoice_date', '=', record.as_on_date), ('status', '=', 'posted'), ('display_type', '=', 'product')])
       if invoice_line:
         for invoice_lines in invoice_line:
           count += 1
@@ -5083,7 +5083,7 @@ if record.name == 'New':
   if sales_centre:
     for sales_centres in sales_centre:
       net_inv_val_day = 0
-      invoice_line =  env['account.move.line'].search([('sales_team', '=', sales_centres.id), ('accounting_invoice_date', '=', record.as_on_date), ('status', '=', 'posted'), ('exclude_from_invoice_tab', '=', False)])
+      invoice_line =  env['account.move.line'].search([('sales_team', '=', sales_centres.id), ('accounting_invoice_date', '=', record.as_on_date), ('status', '=', 'posted'), ('display_type', '=', 'product')])
       if invoice_line:
         for invoice_lines in invoice_line:
           count += 1
