@@ -870,8 +870,7 @@ if record.type == 'Advance Payment':
           'amount_currency':-(round(total_charge/ex_rate,2) + round(total_duty/ex_rate,2) + round(total_tax/ex_rate,2)),
           'credit':(round(total_charge/ex_rate,2) + round(total_duty/ex_rate,2) + round(total_tax/ex_rate,2)),
           'account_id':tp_account.import_tp_vendor_account.id,
-          'tags':[(6, 0, tot_final_ids)],
-          'exclude_from_invoice_tab':True}])
+          'tags':[(6, 0, tot_final_ids)]}])
       
         record.with_context(check_move_validity = True).write({'line_ids':invoice_lines})
         
@@ -958,8 +957,7 @@ if record.type == 'Advance Payment':
           'amount_currency':-(round(total_charge_ex/ex_rate,2) + round(total_duty_ex/ex_rate,2) + round(total_tax_ex/ex_rate,2)),
           'credit':(round(total_charge_ex/ex_rate,2) + round(total_duty_ex/ex_rate,2) + round(total_tax_ex/ex_rate,2)),
           'account_id':tp_account_ex.import_tp_vend_acc_non_billable.id,
-          'tags':[(6, 0, tot_final_ex_ids)],
-          'exclude_from_invoice_tab':True}])
+          'tags':[(6, 0, tot_final_ex_ids)]}])
       
         record.with_context(check_move_validity = True).write({'line_ids':invoice_lines_ex})
 ######################################################################-------Mod-1-------###################################################################################
@@ -1029,8 +1027,7 @@ if record.type == 'Advance Payment':
               'amount_currency':-(round(total_charge_cd/ex_rate,2) + round(total_duty_cd/ex_rate,2) + round(total_tax_cd/ex_rate,2)),
               'credit':(round(total_charge_cd/ex_rate,2) + round(total_duty_cd/ex_rate,2) + round(total_tax_cd/ex_rate,2)),
               'account_id':tp_account_cd.import_tp_vendor_account.id,
-              'tags':[(6, 0, tot_final_cd_ids)],
-              'exclude_from_invoice_tab':True}])
+              'tags':[(6, 0, tot_final_cd_ids)]}])
             
             record.with_context(check_move_validity = True).write({'line_ids':invoice_lines_cd})
 ######################################################################-------Mod-2-------###################################################################################
@@ -1098,8 +1095,7 @@ if record.type == 'Advance Payment':
               'amount_currency':-(round(total_charge_ex_cd/ex_rate,2) + round(total_duty_ex_cd/ex_rate,2) + round(total_tax_ex_cd/ex_rate,2)),
               'credit':(round(total_charge_ex_cd/ex_rate,2) + round(total_duty_ex_cd/ex_rate,2) + round(total_tax_ex_cd/ex_rate,2)),
               'account_id':tp_account_ex_cd.import_tp_vend_acc_non_billable.id,
-              'tags':[(6, 0, tot_final_ex_cd_ids)],
-              'exclude_from_invoice_tab':True}])
+              'tags':[(6, 0, tot_final_ex_cd_ids)]}])
         
             record.with_context(check_move_validity = True).write({'line_ids':invoice_lines_ex_cd})
 ######################################################################-------Mod-3-------###################################################################################
@@ -1483,8 +1479,7 @@ if record.partner_id.customer_rank > 0:
         'price_unit':-(charge + duty + tax),
         'price_subtotal':-(charge + duty + tax),
         'credit':(charge + duty + tax),
-        'account_id':tp_account.import_tp_vendor_account.id,
-        'exclude_from_invoice_tab':True}])
+        'account_id':tp_account.import_tp_vendor_account.id}])
       
       record.with_context(check_move_validity = True).write({'line_ids':invoice_lines})
 
@@ -1838,8 +1833,7 @@ if record.partner_id.customer_rank > 0:
           'amount_currency':-(round(total_charge/ex_rate,2) + round(total_duty/ex_rate,2) + round(total_tax/ex_rate,2)),
           'credit':(round(total_charge/ex_rate,2) + round(total_duty/ex_rate,2) + round(total_tax/ex_rate,2)),
           'account_id':tp_account.import_tp_vendor_account.id,
-          'tags':[(6, 0, tot_final_ids)],
-          'exclude_from_invoice_tab':True}])
+          'tags':[(6, 0, tot_final_ids)]}])
       
         record.with_context(check_move_validity = True).write({'line_ids':invoice_lines})
         
@@ -1926,8 +1920,7 @@ if record.partner_id.customer_rank > 0:
           'amount_currency':-(round(total_charge_ex/ex_rate,2) + round(total_duty_ex/ex_rate,2) + round(total_tax_ex/ex_rate,2)),
           'credit':(round(total_charge_ex/ex_rate,2) + round(total_duty_ex/ex_rate,2) + round(total_tax_ex/ex_rate,2)),
           'account_id':tp_account_ex.import_tp_vend_acc_non_billable.id,
-          'tags':[(6, 0, tot_final_ex_ids)],
-          'exclude_from_invoice_tab':True}])
+          'tags':[(6, 0, tot_final_ex_ids)]}])
       
         record.with_context(check_move_validity = True).write({'line_ids':invoice_lines_ex})
 ######################################################################-------Mod-1-------###################################################################################
@@ -1997,8 +1990,7 @@ if record.partner_id.customer_rank > 0:
               'amount_currency':-(round(total_charge_cd/ex_rate,2) + round(total_duty_cd/ex_rate,2) + round(total_tax_cd/ex_rate,2)),
               'credit':(round(total_charge_cd/ex_rate,2) + round(total_duty_cd/ex_rate,2) + round(total_tax_cd/ex_rate,2)),
               'account_id':tp_account_cd.import_tp_vendor_account.id,
-              'tags':[(6, 0, tot_final_cd_ids)],
-              'exclude_from_invoice_tab':True}])
+              'tags':[(6, 0, tot_final_cd_ids)]}])
             
             record.with_context(check_move_validity = True).write({'line_ids':invoice_lines_cd})
 ######################################################################-------Mod-2-------###################################################################################
@@ -2066,8 +2058,7 @@ if record.partner_id.customer_rank > 0:
               'amount_currency':-(round(total_charge_ex_cd/ex_rate,2) + round(total_duty_ex_cd/ex_rate,2) + round(total_tax_ex_cd/ex_rate,2)),
               'credit':(round(total_charge_ex_cd/ex_rate,2) + round(total_duty_ex_cd/ex_rate,2) + round(total_tax_ex_cd/ex_rate,2)),
               'account_id':tp_account_ex_cd.import_tp_vend_acc_non_billable.id,
-              'tags':[(6, 0, tot_final_ex_cd_ids)],
-              'exclude_from_invoice_tab':True}])
+              'tags':[(6, 0, tot_final_ex_cd_ids)]}])
         
             record.with_context(check_move_validity = True).write({'line_ids':invoice_lines_ex_cd})
 ######################################################################-------Mod-3-------###################################################################################
